@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Serviços - Barbearia Corte Fino</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header>
+    <h1>Barbearia Corte Fino</h1>
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/servicos}">Serviços</a>
+        <a th:href="@{/agendamento}">Agendar</a>
+        <a th:if="${session.usuarioLogado == null}" th:href="@{/login}">Entrar</a>
+        <a th:if="${session.usuarioLogado != null}" th:href="@{/logout}" th:text="'Sair (' + ${session.usuarioLogado.nome} + ')'"></a>
+    </nav>
+</header>
+
+<main>
+    <h2 style="margin-bottom: 20px;">Nossos Serviços</h2>
+    <div class="grid-4">
+        <div class="card" th:each="s : ${servicos}">
+            <h3 th:text="${s.nomeServico}"></h3>
+            <p th:text="${s.descricao}"></p>
+            <p><strong>Duração:</strong> <span th:text="${s.duracaoMinutos}"></span> min</p>
+            <div class="preco" th:text="'R$ ' + ${#numbers.formatDecimal(s.preco, 1, 2, 'COMMA')}"></div>
+            <a th:href="@{/agendamento}" class="btn">Agendar</a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <span>Endereço: Rua Exemplo, 123 - Centro</span>
+    <span>WhatsApp: (11) 99999-9999</span>
+</footer>
+</body>
+</html>

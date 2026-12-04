@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Agendamento - Barbearia Corte Fino</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header>
+    <h1>Barbearia Corte Fino</h1>
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/servicos}">Serviços</a>
+        <a th:href="@{/agendamento}">Agendar</a>
+        <a th:href="@{/logout}" th:text="'Olá, ' + ${session.usuarioLogado.nome} + ' | Sair'"></a>
+    </nav>
+</header>
+
+<main>
+    <div th:if="${sucesso}" class="alert sucesso" th:text="${sucesso}"></div>
+
+    <div class="card" style="margin-bottom: 30px;">
+        <h3>Novo Agendamento</h3>
+        <form th:action="@{/agendamento}" method="post" class="grid-2">
+            <div>
+                <label>Selecione o Serviço</label>
+                <select name="servicoId" required>
+                    <option th:each="s : ${servicos}" th:value="${s.idServico}"
+                            th:text="${s.nomeServico} + ' - R$ ' + ${s.preco}"></option>
+                </select>
+            </div>
+            <div>
+                <label>Escolha a Data</label>
+                <input type="date" name="data" required>
+            </div>
+            <div>
+                <label>Horários Disponíveis</label>
+                <select name="hora" required>
+                    <option value="09:00">09:00</option>
+                    <option value="10:00">10:00</option>
+                    <option value="11:00">11:00</option>
+                    <option value="14:00">14:00</option>
+                    <option value="15:00">15:00</option>
+                    <option value="16:00">16:00</option>
+                    <option value="17:00">17:00</option>
+                    <option value="18:00">18:00</option>
+                </select>
+            </div>
+            <div style="display: flex; align-items: flex-end; padding-bottom: 16px;">
+                <button type="submit" class="btn" style="width: 100%;">Confirmar Agendamento</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>Meus Agendamentos</h3>
+        <table>
+            <thead>
+            <tr>
+                <th>Serviço</th>
+                <th>Valor</th>
+                <th>Data / Hora</th>
+                <th>Status</th>
+                <th>Ação</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="ag : ${agendamentos}">
+                <td th:text="${ag.servico.nomeServico}"></td>
+                <td th:text="'R$ ' + ${ag.servico.preco}"></td>
+                <td th:text="${ag.dataHora}"></td>
+                <td><strong th:text="${ag.status}"></strong></td>
+                <td>
+                    <a th:if="${ag.status == 'Agendado'}" th:href="@{'/cancelar/' + ${ag.idAgendamento}}" class="btn btn-danger">Cancelar</a>
+                    <span th:if="${ag.status != 'Agendado'}">-</span>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(agendamentos)}">
+                <td colspan="5">Nenhum agendamento encontrado.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer>
+    <span>Endereço: Rua Exemplo, 123 - Centro</span>
+    <span>WhatsApp: (11) 99999-9999</span>
+</footer>
+</body>
+</html>

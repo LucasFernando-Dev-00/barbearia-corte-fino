@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login e Cadastro - Barbearia Corte Fino</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header>
+    <h1>Barbearia Corte Fino</h1>
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/servicos}">Serviços</a>
+        <a th:href="@{/agendamento}">Agendar</a>
+        <a th:href="@{/login}">Entrar</a>
+    </nav>
+</header>
+
+<main>
+    <div th:if="${sucesso}" class="alert sucesso" th:text="${sucesso}"></div>
+    <div th:if="${erro}" class="alert erro" th:text="${erro}"></div>
+
+    <div class="grid-2">
+        <div class="card">
+            <h3>Login (Já sou cliente)</h3>
+            <form th:action="@{/entrar}" method="post">
+                <label>E-mail</label>
+                <input type="email" name="email" placeholder="seu@email.com" required>
+                <label>Senha</label>
+                <input type="password" name="senha" placeholder="********" required>
+                <button type="submit" class="btn">Entrar</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Cadastre-se (Criar conta)</h3>
+            <form th:action="@{/cadastrar}" method="post">
+                <label>Nome Completo</label>
+                <input type="text" name="nome" placeholder="Digite seu nome" required>
+                <label>Telefone / WhatsApp</label>
+                <input type="text" name="telefone" placeholder="(11) 99999-9999" required>
+                <label>E-mail</label>
+                <input type="email" name="email" placeholder="seu@email.com" required>
+                <label>Senha</label>
+                <input type="password" name="senha" placeholder="Crie uma senha" required>
+                <button type="submit" class="btn">Cadastrar</button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <span>Endereço: Rua Exemplo, 123 - Centro</span>
+    <span>WhatsApp: (11) 99999-9999</span>
+</footer>
+</body>
+</html>

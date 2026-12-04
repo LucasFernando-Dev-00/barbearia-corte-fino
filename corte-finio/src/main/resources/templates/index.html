@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Barbearia Corte Fino - Home</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header>
+    <h1>Barbearia Corte Fino</h1>
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/servicos}">Serviços</a>
+        <a th:href="@{/agendamento}">Agendar</a>
+        <a th:if="${session.usuarioLogado == null}" th:href="@{/login}">Entrar</a>
+        <a th:if="${session.usuarioLogado != null}" th:href="@{/logout}" th:text="'Sair (' + ${session.usuarioLogado.nome} + ')'"></a>
+    </nav>
+</header>
+
+<main>
+    <section class="banner">
+        <h2>Seu estilo em dia, sem filas</h2>
+        <p>Agende seu horário online em poucos segundos com os melhores profissionais da região.</p>
+        <a th:href="@{/agendamento}" class="btn">Agendar Horário</a>
+    </section>
+
+    <section class="grid-2">
+        <div class="card">
+            <h3>Sobre Nós</h3>
+            <p>A Barbearia Corte Fino une tradição e modernidade para oferecer cortes impecáveis, barba alinhada e atendimento pontual.</p>
+            <p>Sem espera no WhatsApp: escolha seu serviço e reserve seu horário direto pelo site.</p>
+        </div>
+        <div class="card">
+            <h3>Horário de Funcionamento</h3>
+            <p><strong>Segunda a Sexta:</strong> 09h às 20h</p>
+            <p><strong>Sábado:</strong> 09h às 18h</p>
+            <p><strong>Domingo:</strong> Fechado</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <span>Endereço: Rua Exemplo, 123 - Centro</span>
+    <span>WhatsApp: (11) 99999-9999</span>
+</footer>
+</body>
+</html>
